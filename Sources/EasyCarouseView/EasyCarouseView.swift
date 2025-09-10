@@ -434,12 +434,17 @@ extension EasyCarouseView: UIScrollViewDelegate {
             velocityForward = 0
         }
 
-        if velocityForward > 0 {
-            currentIndexPath.row += 1
-        } else if velocityForward < 0 {
-            currentIndexPath.row -= 1
+        let scrollIndexPath = self.scrollingIndexPath()
+        if abs(scrollIndexPath.row - self.currentIndexPath.row) > 1 {
+            self.currentIndexPath = scrollIndexPath
         } else {
-            currentIndexPath = scrollingIndexPath()
+            if velocityForward > 0 {
+                currentIndexPath.row += 1
+            } else if velocityForward < 0 {
+                currentIndexPath.row -= 1
+            } else {
+                currentIndexPath = scrollingIndexPath()
+            }
         }
         self.safeScrollToItem(at: self.currentIndexPath, animated: true)
     }
